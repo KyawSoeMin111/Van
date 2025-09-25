@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+            <div class="div1">
+                 <div class="div menu">
+                
+                 
+                    <ul class="menu-iteams">
+                          <li><a href="#">HOME</a></li>
+                          <li><a href="#">ABOUT</a></li>
+                          <li><a href="#">SKILL</a></li>
+                          <li><a href="#">PORTFOLIO</a></li>
+                          <li><a href="#">CONTACT</a></li>
+                    </ul>
+                    
+                 </div> 
+                 <div class="flower1">
+                         <img src="grass.png" alt="" height="0px" class="f1">
+                         <img src="grass.png" alt="" height="50px" class="f2">
+                         <img src="grass.png" alt="" height="50px" class="f3">
+                         <img src="sflower.png" alt="" height="50px" class="f4">
+                         <img src="hgrass.png" alt="" height="50px" class="f5">
+                 </div>
+                 <h3><a href="#">JUNIOR VAN</a></h3>
+            </div>
+    </header> 
+    <hr>
+      <div class="div2">
+                            
+                                <script>
+    const petalImages = [
+      "f1.png",
+      "f3.png",
+      "f4.png"
+    ];
+
+    function createPetal() {
+      const petal = document.createElement("img");
+      const randomIndex = Math.floor(Math.random() * petalImages.length);
+      petal.src = petalImages[randomIndex];
+      petal.className = "petal";
+      petal.style.left = Math.random() * window.innerWidth + "px";
+      petal.style.top = "-100px";
+      petal.style.animationDuration = 5 + Math.random() * 5 + "s";
+      petal.style.width = 40 + Math.random() * 60 + "px";
+      document.body.appendChild(petal);
+
+      makeDraggable(petal);
+
+      setTimeout(() => {
+        if (petal && petal.parentElement) {
+          petal.remove();
+        }
+      }, 10000);
+    }
+
+    function makeDraggable(el) {
+      let isDragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      el.addEventListener("mousedown", function (e) {
+        isDragging = true;
+        el.classList.add("dragging");
+        offsetX = e.clientX - el.offsetLeft;
+        offsetY = e.clientY - el.offsetTop;
+      });
+
+      document.addEventListener("mousemove", function (e) {
+        if (isDragging) {
+          el.style.left = e.clientX - offsetX + "px";
+          el.style.top = e.clientY - offsetY + "px";
+        }
+      });
+
+      document.addEventListener("mouseup", function () {
+        if (isDragging) {
+          isDragging = false;
+          el.classList.remove("dragging");
+        }
+      });
+    }
+
+    setInterval(createPetal, 500);
+  </script>
+
+            <div class="div3">
+               <div class="divp">
+                  <img src="../stn1.jpg" alt="" width="450px" height="375px" id="p1">
+                  <img src="stn2.jpg" alt="" width="450px" height="375px" id="p2"> 
+                  <img src="stn3.jpg" alt="" width="450px" height="375px" id="p3">
+               </div>  
+                   <div class="div6">
+                         <div class="div4">
+
+                         </div>
+                   </div>
+                    <div class="div5">
+                         <h1>JUNIOR VAN</h2>
+                              <br>
+                         <P>Frontend Developer , Designer & UI/UX Enthusiast</P>
+                   </div>
+            </div>
+               <div class="diva">
+                <ul>
+                  <li> <a href="#p1"><img src="f1.png" alt="" width="40px"> The Starry Night</a></li>
+                  </li><a href="#p2"><img src="f3.png" alt=""width="40px"> Wheatfield with Crows</a></li>
+                 <li> <a oneclick=""><img src="f4.png" alt=""width="40px"> Starry Night Over the Rhône</a><li>
+                </ul>  
+               </div>
+                
+               
+      </div>
+             
+</body>
+</html>
